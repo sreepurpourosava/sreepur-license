@@ -121,27 +121,30 @@
   }
   .search-box {
     max-width: 800px;
-    margin: 0 auto 16px;
-    text-align: center;
+    margin: 40px auto 10px;
+    text-align: right;
+    opacity: 0.35;
   }
+  .search-box:hover, .search-box:focus-within { opacity: 1; }
   .search-box input {
-    padding: 10px;
-    width: 60%;
-    max-width: 300px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 14px;
+    width: 84px;
+    padding: 3px 5px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 11px;
+    background: transparent;
+    color: #666;
   }
   .search-box button {
-    padding: 10px 16px;
-    border: none;
-    background: #2563eb;
-    color: #fff;
-    border-radius: 4px;
-    font-size: 14px;
-    margin-left: 6px;
+    padding: 3px 7px;
+    border: 1px solid #ddd;
+    background: transparent;
+    color: #888;
+    border-radius: 3px;
+    font-size: 11px;
     cursor: pointer;
   }
+  .match-list a { display: block; padding: 8px 16px; color: #1a56c4; text-decoration: none; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
   @media (max-width: 480px) {
     .row .label, .row .value { flex: 1 1 100%; }
   }
@@ -149,12 +152,12 @@
 </head>
 <body>
 
-<div class="search-box">
-  <input type="text" id="idInput" placeholder="লাইসেন্স নম্বর লিখুন (যেমন 003486)">
-  <button onclick="searchLicense()">খুঁজুন</button>
-</div>
-
 <div id="content"></div>
+
+<div class="search-box">
+  <input type="text" id="idInput" inputmode="numeric" placeholder="শেষ ৪ সংখ্যা" onkeydown="if(event.key==='Enter')searchLicense()">
+  <button onclick="searchLicense()">›</button>
+</div>
 
 <script>
   // ---- লাইসেন্স ডেটাবেজ (এখানে নতুন লাইসেন্স যোগ করুন) ----
@@ -1663,6 +1666,76 @@
         ["Income Tax Arrear", 0]
       ],
       total: 2425
+    },
+    "002690": {
+      licenseNo: "002690",
+      licenseId: "07-701-002690",
+      issueDate: "14/11/2024",
+      renewalYear: "2024-2025",
+      renewDate: "14/11/2024",
+      expiryDate: "30/06/2025",
+      orgNameBn: "মেসার্স আব্দুল্লাহ এন্টারপ্রাইজ",
+      orgNameEn: "-",
+      businessTypeBn: "ওয়েষ্টিজ মাল ক্রয় বিক্রয়",
+      businessTypeEn: "Waste Goods Buy & Sell",
+      addressBn: "হোল্ডিং নং: ২৬/১৪, দোকান নং: বেড়াইদেরচালা, শ্রীপুর - গাজীপুর",
+      addressEn: "-",
+      ownerNameBn: "মোঃ রহমত উল্লাহ",
+      ownerNameEn: "-",
+      fatherNameBn: "আঃ হান্নান",
+      fatherNameEn: "-",
+      motherNameBn: "হাসিনা",
+      motherNameEn: "-",
+      nid: "5582448220",
+      phone: "01577282863",
+      fees: [
+        ["License / Renewal Fee", 2000],
+        ["Signboard Fee", 200],
+        ["Misc. & Application Fee", 50],
+        ["Arrear", 0],
+        ["Current Surcharge", 0],
+        ["Surcharge", 0],
+        ["VAT", 300],
+        ["VAT Arrear", 0],
+        ["Income Tax", 500],
+        ["Income Tax Arrear", 0]
+      ],
+      total: 3050
+    },
+    "005485": {
+      licenseNo: "005485",
+      licenseId: "08-801-005485",
+      issueDate: "03/07/2026",
+      renewalYear: "2026-2027",
+      renewDate: "03/07/2027",
+      expiryDate: "30/06/2027",
+      orgNameBn: "মাহামুদ ট্রান্সপোর্ট",
+      orgNameEn: "-",
+      businessTypeBn: "ট্রান্সপোর্ট এজেন্সি",
+      businessTypeEn: "Transport Agency",
+      addressBn: "হোল্ডিং নং: ২২৬, দোকান নং: মাওনা চৌরাস্তা, শ্রীপুর - গাজীপুর",
+      addressEn: "-",
+      ownerNameBn: "নাদিম মাহমুদ",
+      ownerNameEn: "-",
+      fatherNameBn: "জয়নাল আবদীন",
+      fatherNameEn: "-",
+      motherNameBn: "নাছিমা",
+      motherNameEn: "-",
+      nid: "5127580156",
+      phone: "01716084562",
+      fees: [
+        ["License / Renewal Fee", 2000],
+        ["Signboard Fee", 200],
+        ["Misc. & Application Fee", 50],
+        ["Arrear", 0],
+        ["Current Surcharge", 100],
+        ["Surcharge", 0],
+        ["VAT", 300],
+        ["VAT Arrear", 0],
+        ["Income Tax", 500],
+        ["Income Tax Arrear", 0]
+      ],
+      total: 3150
     }
   };
 
@@ -1727,9 +1800,8 @@
     const id = params.get('Id') || params.get('id');
     const content = document.getElementById('content');
     if (!id) {
-      content.innerHTML = `<div class="container"><div class="not-found">
-        উপরে লাইসেন্স নম্বর লিখে খুঁজুন, অথবা লিংকে ?Id=লাইসেন্সনম্বর যোগ করুন।<br><br>
-        উদাহরণ: <br>?Id=003486
+      content.innerHTML = `<div class="container"><div class="not-found" style="color:#555;">
+        লাইসেন্স যাচাই করতে লাইসেন্সের QR কোড স্ক্যান করুন।
       </div></div>`;
       return;
     }
@@ -1740,10 +1812,26 @@
     }
   }
 
+  function toEnDigits(str) {
+    return str.replace(/[০-৯]/g, function (d) { return '০১২৩৪৫৬৭৮৯'.indexOf(d); }).replace(/\D/g, '');
+  }
+
   function searchLicense() {
-    const id = document.getElementById('idInput').value.trim();
-    if (id) {
-      window.location.search = '?Id=' + encodeURIComponent(id) + '&ZoneInfoId=10550';
+    const q = toEnDigits(document.getElementById('idInput').value.trim());
+    const content = document.getElementById('content');
+    if (q.length < 4) {
+      content.innerHTML = '<div class="container"><div class="not-found" style="color:#555;">লাইসেন্স নম্বরের শেষ ৪ সংখ্যা দিন।</div></div>';
+      return;
+    }
+    const matches = Object.keys(licenses).filter(function (k) { return k.endsWith(q); });
+    if (matches.length === 1) {
+      window.location.search = '?Id=' + matches[0] + '&ZoneInfoId=10550';
+    } else if (matches.length > 1) {
+      content.innerHTML = '<div class="container"><div class="match-list">' + matches.map(function (k) {
+        return '<a href="?Id=' + k + '&ZoneInfoId=10550">' + k + ' — ' + licenses[k].orgNameBn + '</a>';
+      }).join('') + '</div></div>';
+    } else {
+      content.innerHTML = renderNotFound(q);
     }
   }
 
